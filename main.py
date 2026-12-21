@@ -85,12 +85,13 @@ def main():
             camera.release()
         cv2.destroyAllWindows()
 
-
+def test_image(path):
+    frame = cv2.imread(path) 
+        detections, annotated_frame = detect_objects(frame)
+        display_frame = cv2.resize(annotated_frame, (640, 640))
+        cv2.imshow("Test Image", display_frame)
+        cv2.waitKey(0)
+        cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    frame = cv2.imread(r"C:\Users\mcc\Desktop\CamFusionMapping\test_img.png") 
-    detections, annotated_frame = detect_objects(frame)
-    display_frame = cv2.resize(annotated_frame, (640, 640))
-    cv2.imshow("Test Image", display_frame)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    main()
